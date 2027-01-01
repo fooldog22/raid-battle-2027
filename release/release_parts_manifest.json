@@ -1,0 +1,159 @@
+{
+  "version": "raid-v1.0.0-96bff74aad4f-ope13bc498",
+  "scope": "/raid-battle-2027/",
+  "archive": "RAID_OFFICIAL_V1_WEB_safe_opening.zip",
+  "archive_bytes": 133678804,
+  "archive_sha256": "3885a6989bdf396eea740b3b4286160c0a8d715e5eeee4329ad0b0cdea11be28",
+  "parts": [
+    {
+      "name": "RAID_OFFICIAL_V1.part01",
+      "bytes": 18874368,
+      "sha256": "dc6649a164be32b49a0b48efdf14dc07b056e72c40391cf7bb56bd02f676dfb5"
+    },
+    {
+      "name": "RAID_OFFICIAL_V1.part02",
+      "bytes": 18874368,
+      "sha256": "5463675a99d999d2e6dcd111ac1102384aa7372c928499ed903be239209af9ed"
+    },
+    {
+      "name": "RAID_OFFICIAL_V1.part03",
+      "bytes": 18874368,
+      "sha256": "4d8bc0beba68c044b427c556b21b247b431ea84a6b75cb60292352ba02fd8854"
+    },
+    {
+      "name": "RAID_OFFICIAL_V1.part04",
+      "bytes": 18874368,
+      "sha256": "a5aa4366f326830ead7794895a11f846008c5d2429c56fb86fff98f7a2ff265c"
+    },
+    {
+      "name": "RAID_OFFICIAL_V1.part05",
+      "bytes": 18874368,
+      "sha256": "ae8966381a35944394ab4c4c0e17c8ca1fd7c720cfcdb8041d01e29a9d0e6e73"
+    },
+    {
+      "name": "RAID_OFFICIAL_V1.part06",
+      "bytes": 18874368,
+      "sha256": "d522561528f0d7f34931cc07decf881c072cd5dcaf2b3e96afd29eca22fd85d1"
+    },
+    {
+      "name": "RAID_OFFICIAL_V1.part07",
+      "bytes": 18874368,
+      "sha256": "b8c3c0bbabbf3fe6e27f5328d978180e24427a50eb47e722012fa1d34b4fe908"
+    },
+    {
+      "name": "RAID_OFFICIAL_V1.part08",
+      "bytes": 1558228,
+      "sha256": "38c219c3e5117e134e4a55bb198af5a9712f1011e17194667b77ad1e471499d2"
+    }
+  ],
+  "files": [
+    {
+      "name": ".nojekyll",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "APP-IC01-v1-16.png",
+      "bytes": 874,
+      "sha256": "f4071b9b75803338fc4b78630f926bed53a9518ba64f9e8780887af63c997276"
+    },
+    {
+      "name": "APP-IC01-v1-180.png",
+      "bytes": 66943,
+      "sha256": "a88e85fe374565acfd414195663f5a74b7ae67c202725272f811cefdd6040adf"
+    },
+    {
+      "name": "APP-IC01-v1-192.png",
+      "bytes": 75258,
+      "sha256": "633b92eae5a33005449750c2771f29211503c7f98ec5f86839ed52240f9f063e"
+    },
+    {
+      "name": "APP-IC01-v1-32.png",
+      "bytes": 2999,
+      "sha256": "dd49136e594d9806aece37e9076f1818c3cc4f9d09e2e7532721ebf9d2650797"
+    },
+    {
+      "name": "APP-IC01-v1-48.png",
+      "bytes": 6297,
+      "sha256": "f387da19bf3e31f90238acf10a0fd3fbdb739a240282875e6da6aeb6220e0401"
+    },
+    {
+      "name": "APP-IC01-v1-512.png",
+      "bytes": 459234,
+      "sha256": "bb3839fc3ae09a96068edef4f6224e609a8d41b1bb79bbce984e60f29f81a9ad"
+    },
+    {
+      "name": "APP-IC01-v1-maskable-192.png",
+      "bytes": 26467,
+      "sha256": "f54da928e9bfc1fea4eb8d35544c0fc94ff12e3071c76cd6a0139371891629fa"
+    },
+    {
+      "name": "APP-IC01-v1-maskable-512.png",
+      "bytes": 157272,
+      "sha256": "4ef2e3e81b010074686f677fe6a6f3a5dad2992441c28b890767e2e974a84932"
+    },
+    {
+      "name": "APP-IC01-v1.ico",
+      "bytes": 193119,
+      "sha256": "d2511d1930e702ceccb19c4b9ca922fa45ceb1acdcf56127ab430f01a6282ce8"
+    },
+    {
+      "name": "index.html",
+      "bytes": 24612,
+      "sha256": "0044978efc3e43d934625e8280cc1c926eecc733fd974da613f377f24627296e"
+    },
+    {
+      "name": "index.png",
+      "bytes": 459234,
+      "sha256": "bb3839fc3ae09a96068edef4f6224e609a8d41b1bb79bbce984e60f29f81a9ad"
+    },
+    {
+      "name": "manifest.webmanifest",
+      "bytes": 858,
+      "sha256": "72a9f17b7964cf62042439bdad4344e04540f50f472f54543fb1802a31262f8f"
+    },
+    {
+      "name": "raid-v1.0.0-96bff74aad4f-ope13bc498.audio.position.worklet.js",
+      "bytes": 2973,
+      "sha256": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8"
+    },
+    {
+      "name": "raid-v1.0.0-96bff74aad4f-ope13bc498.audio.worklet.js",
+      "bytes": 7298,
+      "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3"
+    },
+    {
+      "name": "raid-v1.0.0-96bff74aad4f-ope13bc498.js",
+      "bytes": 279815,
+      "sha256": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba"
+    },
+    {
+      "name": "raid-v1.0.0-96bff74aad4f-ope13bc498.pck",
+      "bytes": 35420540,
+      "sha256": "96bff74aad4f800110b08d9f0cbebe18c7e4e862f0bf007578f5ba3431a0986a"
+    },
+    {
+      "name": "raid-v1.0.0-96bff74aad4f-ope13bc498.wasm",
+      "bytes": 39514754,
+      "sha256": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0"
+    },
+    {
+      "name": "release-config.js",
+      "bytes": 146,
+      "sha256": "901e4ca58781d32d4c834b5a40646e036ab6585069c18c08477e9ae1e00e4f54"
+    },
+    {
+      "name": "sw.js",
+      "bytes": 5642,
+      "sha256": "05bdeeb8bcb59c2fa5fb888613f7964b0d58e4411b07a976d4254a3627411778"
+    },
+    {
+      "name": "WORLD_LOST.mp4",
+      "bytes": 87168511,
+      "sha256": "e13bc4988f8916d6cb7de5d1cb1938e7e668adefa86cbc631cd288ef39fa65bf"
+    }
+  ],
+  "public_bytes": 163872846,
+  "pck_entries": 200,
+  "pck_sha256": "96bff74aad4f800110b08d9f0cbebe18c7e4e862f0bf007578f5ba3431a0986a"
+}

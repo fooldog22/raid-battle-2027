@@ -1,5 +1,8 @@
-name: Deploy official distribution holding page
+name: Deploy verified OFFICIAL RAID BATTLE V1.0.0
 on:
+  push:
+    branches: [main]
+    paths: [release/**, .github/workflows/static.yml]
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,11 +21,55 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Verify holding page only
-        run: test "$(find public -type f | wc -l)" -eq 2
+      - name: Verify exact audited public static package
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib,json,stat,zipfile,tempfile,shutil,sys
+          ROOT=Path.cwd()
+          def sha(p):
+              return hashlib.sha256(p.read_bytes()).hexdigest()
+          def verify(parts,out,pinned,version):
+              manifest=parts/'release_parts_manifest.json'
+              assert sha(manifest)==pinned
+              m=json.loads(manifest.read_text(encoding='utf8'))
+              assert m['scope']=='/raid-battle-2027/' and m['version']==version
+              assert len(m['files']) in (20,21)
+              files={x['name']:x for x in m['files']}
+              assert len(files)==len(m['files'])
+              assert all(Path(n).name==n and '/' not in n and '\\' not in n and n not in ('.','..') for n in files)
+              expect={'.nojekyll','APP-IC01-v1-16.png','APP-IC01-v1-180.png','APP-IC01-v1-192.png','APP-IC01-v1-32.png','APP-IC01-v1-48.png','APP-IC01-v1-512.png','APP-IC01-v1-maskable-192.png','APP-IC01-v1-maskable-512.png','APP-IC01-v1.ico','index.html','index.png','manifest.webmanifest','release-config.js','sw.js'}
+              engine='raid-v1.0.0-'+m['pck_sha256'][:12]
+              engine_names=[n for n in files if n.endswith('.pck')]
+              assert len(engine_names)==1 and engine_names[0] in (engine+'.pck',version+'.pck')
+              engine=engine_names[0][:-4]
+              expect.update(f'{engine}.{ext}' for ext in ['audio.position.worklet.js','audio.worklet.js','js','pck','wasm'])
+              if len(files)==21:expect.add('WORLD_LOST.mp4')
+              assert set(files)==expect
+              assert all(p['name']==f'RAID_OFFICIAL_V1.part{i:02d}' for i,p in enumerate(m['parts'],1))
+              assert set(p.name for p in parts.iterdir())=={'release_parts_manifest.json'}|{p['name'] for p in m['parts']}
+              assert not out.exists();out.mkdir()
+              with tempfile.TemporaryDirectory() as td:
+                  archive=Path(td)/'release.zip'
+                  with archive.open('wb') as f:
+                      for p in m['parts']:
+                          file=parts/p['name'];assert file.stat().st_size==p['bytes'] and sha(file)==p['sha256'];f.write(file.read_bytes())
+                  assert archive.stat().st_size==m['archive_bytes'] and sha(archive)==m['archive_sha256']
+                  with zipfile.ZipFile(archive) as z:
+                      assert set(z.namelist())==set(files) and len(z.infolist())==len(files)
+                      assert not any(i.is_dir() or stat.S_ISLNK(i.external_attr>>16) for i in z.infolist())
+                      for n,row in files.items():
+                          data=z.read(n);assert len(data)==row['bytes'] and hashlib.sha256(data).hexdigest()==row['sha256'];(out/n).write_bytes(data)
+              assert sha(out/(engine+'.pck'))==m['pck_sha256']
+              print('verified official files',len(files),version)
+              return m
+
+          verify(Path('release'),Path('site'),'e909e656792dcae500c726d00460cb4dcc06513f812d9c1c2cb9f72743d7ed0a','raid-v1.0.0-96bff74aad4f-ope13bc498')
+          assert sha(Path('site/WORLD_LOST.mp4'))=='e13bc4988f8916d6cb7de5d1cb1938e7e668adefa86cbc631cd288ef39fa65bf'
+          PY
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: public
+          path: site
       - uses: actions/deploy-pages@v5
         id: deployment

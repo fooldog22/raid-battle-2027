@@ -1,0 +1,2 @@
+release/*.part* -text
+release/release_parts_manifest.json -text
