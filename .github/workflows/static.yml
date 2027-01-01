@@ -1,4 +1,4 @@
-name: Deploy verified OFFICIAL RAID BATTLE V1.0.0
+name: Deploy verified OFFICIAL RAID BATTLE V1.0.1
 on:
   push:
     branches: [main]
@@ -64,7 +64,7 @@ jobs:
               print('verified official files',len(files),version)
               return m
 
-          verify(Path('release'),Path('site'),'e909e656792dcae500c726d00460cb4dcc06513f812d9c1c2cb9f72743d7ed0a','raid-v1.0.0-96bff74aad4f-ope13bc498')
+          verify(Path('release'),Path('site'),'e253b29f66143a9a0aff39b5beb623919de1f79a5218832e80992e39b1d50e61','raid-v1.0.1-c466d17c06db-ope13bc498')
           assert sha(Path('site/WORLD_LOST.mp4'))=='e13bc4988f8916d6cb7de5d1cb1938e7e668adefa86cbc631cd288ef39fa65bf'
           PY
       - uses: actions/configure-pages@v5
